@@ -46,3 +46,53 @@ Spring XD 라는 프로젝트에서 발전된 프로젝트로, 데이터파이�
 - 리더 설정 및 클러스터 상태 확인
 - 분산 메시징
 
+----------------------------------
+# Spring Data
+기본 데이터 저장소의 특수한 특성을 유지하면서 데이터 엑세스를 위한 친숙하고 일관된 Spring 기본 프로그래밍 모델을 제공한다.
+관계형/비관계형 DB, mar-reduce 프레임워크, 클라우드 기반 데이터 서비스들로부터 데이터 접근하는 기술을 쉽게 만들어준다.
+
+### Features
+- 강력한 repository와 사용자 정의 object-mapping 추상화
+- repository 메서드 이름에서 동적 쿼리 유도
+- 기본 속성을 제공하는 기본 도메인 클래스 구현
+- 투명한 감시를 지원 (생성, 수정일)
+- 사용자 정의 repository 코드 통합이 가능
+- 자바 설정 및 사용자 정의 xml namespace를 통해 통합이 쉬움
+- Spring mvc controller를 통한 향상된 통합
+- Experimental support for cross-store persistence
+
+### Main Module
+| Module | Description | 
+| ------ | ------------ |
+| Spring Data Commons | 모든 Spring Data 모듈들의 기본 컨셉 |
+| Spring Data JDBC | JDBC를 지원 |  
+| Spring Data JDBC EXT | JDBC확장. Oracle RAC face connection failover, AQ JMS , 향상된 데이터 타입 지원 | 
+| Spring Data Jpa | JPA 지원 | 
+| Spring Data KeyValue | Map 기반 저장소. key-value 저장으로 spring data 모듈을 쉡게 구축하기위한 SPI(service provider inferface)  |
+| Spring Data LDPA | Spring LDPA를 지원하기위한 repsitory |
+| Spring Data MongoDB | Spring 기반, Object-Document 지원, MongoDB 저장소를 위한 repository |
+| Spring Data Redis | 쉬운 설정 및 redis 접근 지원 |
+| Spring Data REST |  hypermedia-driven RESTful resources로 Spring Data Repository를 추출 |
+| Spring Data For Apache Cassandra | 쉬운 설정 및 카산드라 접속 혹은 큰 스케일, 고가용성, 데이터 지향 성 스프링 어플리케이션 |
+| Spring Data For Apache Geode | 쉬운 설정 및 Geode 접속 지원. 일관성있고 지연시간이 짧은 데이터 지향 성 스프링 어플리케이션  | 
+| Spring Data Form Apache Solr | 쉬운 설정 및 Solr 접속 지원. 검색 지향 성 스프링 어플리케이션 | 
+| Spring Data For Pivotal GemFire | 쉬운 설정 및 Pivotal GemFire 접속 지원. 일관성있고 지연시간이 짧은/빠른 응답 데이터 지향 성 스프링 어플리케이션 |
+
+### Community Modules
+- Spring Data Aerospike
+- Spring Data ArangoDB
+- Spring Data Couchbase
+- Spring Data Azure Cosmos DB
+- Spring Data Cloud Datastore
+- Spring Data Cloud Spanner
+- Spring Data DynamoDB
+- Spring Data Elasticsearch
+- Spring Data Hazelcast 
+- Spring Data Jest
+- Spring Data Neo4j
+- Spring Data Vault
+
+### Related Module
+- Spring Data JDBC Extensions
+- Spring for Apache Hadoop
+- Spring Content
