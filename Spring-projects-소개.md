@@ -96,3 +96,12 @@ Spring XD 라는 프로젝트에서 발전된 프로젝트로, 데이터파이�
 - Spring Data JDBC Extensions
 - Spring for Apache Hadoop
 - Spring Content
+
+-------------------------------------------------
+# Spring Integration
+스프링 기반 어플리케이션 내에 가벼운 메시징 기반 서비스를 제공하고 선언적 어뎁터를 사용해 외부 시스템과의 통합을 쉽게 해준다. 이런 어뎁터들은 리모팅, 메시징, 스케쥴링과 같이 스프링이 제공하는 기능들을 추상화하고 있다.
+
+Spring Integration 은 스프링 프레임웍의 기본 기능에 Messages, Message Channel, EndPoint 라는 3가지 핵심 컴포넌트를 추가로 제공해 준다.
+(https://springsource.tistory.com/47)
+
+# Spring Batch
