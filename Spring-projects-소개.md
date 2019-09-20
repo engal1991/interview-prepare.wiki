@@ -27,3 +27,22 @@
 | Spring MVC and Spring WebFlux web frameworks. | - |
 | Integration | remoting, JMS, JCA, JMX, email, tasks, scheduling, cache. |
 | Languages | Kotlin, Groovy, dynamic languages. |
+
+----------------------------------------
+# Spring cloud Data Flow
+Spring XD 라는 프로젝트에서 발전된 프로젝트로, 데이터파이프라인을 구축 기능을 제공하는 Pivotal 의 오픈소스 프로젝트이다. 다양한 런타임 환경에서 스프링 부트 애플리케이션을 결합하여 실시간 데이터 통합 또는 실시간 데이터 처리 등의 기능을 수행한다. (https://brunch.co.kr/@springboot/61)
+
+----------------------------------
+# Spring Cloud
+분산 시트템의 몇몇 패턴들을 빠르게 생성할 수 있는 툴을 제공한다.
+
+### Feature
+- 분산/버전 설정
+- 라우팅 / 로드밸런싱
+- 서비스-서비스 호출
+- Circuit Breakers
+  - 한 서비스에 장애가 발생하더라도 다른 서비스에 영향을 주지 않도록 설정한 패턴
+- Global locks
+- 리더 설정 및 클러스터 상태 확인
+- 분산 메시징
+
