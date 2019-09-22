@@ -105,3 +105,42 @@ Spring Integration 은 스프링 프레임웍의 기본 기능에 Messages, Mess
 (https://springsource.tistory.com/47)
 
 # Spring Batch
+빅데이터 처리, 로깅, tracing, 트랜잭션, job processing statistics, job restart, skip, resouce 관리 등 재사용 가능한 함수들을 제공한다. 향상된 기술 서비스와 최적화와 파티셔닝 기술을 통한 대용량 고성능을 가능하게하는 특징을 제공한다. 
+Simple as well as complex, high-volume batch jobs can leverage the framework in a highly scalable manner to process significant volumes of information.
+
+### Feature
+- transaction manager
+- chunk based processing
+- declative i/o
+- stop/start/restart
+- retry/skip
+- 웹 기반 관리 페이지 
+
+-------------------------------------
+# Spring security
+강력하고 사용자 정의가 가능한 인증 및 access-controll 프레임워크다.
+스프링 기반 어플리케이션의 사실상 보안 표준이다.
+
+인증 및 허가를 제공하는데 중점을 맞춘 프레임워크이다.
+사용자 요구사항에 따라 확장이 쉽운점이 장점이다.
+
+### Feature
+- 인증 및 허가를 위한 포괄적이고 확장적인 지원을 한다.
+- sessing fiztion, click jacking, csrf 등에대한 방어
+- spring mvc와의 선택적 통합
+
+-----------------
+# Spring HATEOAS (https://engkimbs.tistory.com/780)
+HATEOAS는 Hypermedia As The Engine Of Application State의 약자로 하이퍼미디어를 REST API의 상태 정보를 관리하기 위한 매커니즘으로 활용하는 것을 말합니다. REST API에서 클라이언트에 리소스를 넘겨줄 때 특정 부가적인 리소스의 링크 정보를 넘겨주게 되며 이를 통해 REST API의 리소스 상태에 따른 관리를 진행하게 됩니다.
+
+HATEOAS를 쓰는 이유는 다음과 같은 기존 REST API의 단점을 보완하기 위해서입니다.
+
+1. REST API는 앤드포인트 URL이 정해지고 나면 이를 변경하기 어렵다는 단점이 있습니다. 만일 API의 URL을 변경하게 되면 모든 클라이언트의 URL까지 수정해야하기 때문에 번거로워지므로 기존 다른 API를 지속적으로 추가하게 됩니다. 따라서 URL 관리가 어렵게 됩니다. 
+2. 전달받은 정적 자원의 상태에 따른 요소를 서버 단에서 구현하기 어렵기 때문에 클라이언트 단에서 이 부분에 대한 로직을 처리해야 합니다.
+
+위 단점들을 links 요소를 통해 href 값의 형태로 보내주기 때문에 자원 상태에 대한 처리를 링크에 있는 URL을 통해 처리할 수 있게됩니다.
+
+### 특징
+- Model classes for link, resource representation models
+- Link builder API to create links pointing to Spring MVC controller methods
+- Support for hypermedia formats like HAL
