@@ -243,3 +243,33 @@ Spring Web Flow에서 이런 문제의 해결 방법을 제공한다.
 - Spring Session JDBC - 관계형 DB로 Session Repository 구현을 제공한다.
 - Spring Session Hazelcast - Hazelcast로 Session Repository 구현을 제공한다.
 
+---------------------------
+# Spring Shell
+Spring 기반 모델을 사용하여 사용자 정의 명령어를 플로그인할 수 있는 대화식 쉘을 제공한다.
+
+Spring Sheel Jar를 통해 자체 명령어를 추가하여 완전한 기능을 갖춘 쉘 어플리케이션을 쉽게 생성할 수 있다.
+Command Line 어플리케이션을 만드는 것은 유용할 수 있다. (rest api 프로젝트 또는 로컬 파일 내용으로 작업할 때)
+
+### Feature
+- 사용자 정의 모델을 제공하는 간단한 어노테이션 기반 프로그래밍 모델
+- 명령 플러그인 기초 전략으로 Spring Boot auto-configuration 사용 
+- 탭 자동완성, colorization, 스크립트 수행
+- command prompt, shell history file name, 결과/에러 처리를 사용자 정의가능
+- 도메인 별 기준에 따른 멸령의 동적 활성화
+- Bean 유효성 검증 API와 통합
+- 기본 명령어 제공 (clear, help, exit)
+- ASCII art Tables, with formatting, alignment, fancy borders, etc. 
+
+-------------------------
+# Spring Flo
+파이프 라인과 간단한 그래프를 위한 html5 visual builder극 제공하는 자바스크립트 라이브러리이다.
+spring cloud data flow에서 스트림 빌더 기초로 사용된다.
+
+connector, control nodes, palettes, state transitions graph topoligies 같은 통합 플로우 디자이너의 기본 요소를 제공한다.
+testual shell, DSL 지원, 워크 플로우 생성 및 검토를 위한graphic canvas가 있다.
+
+### Feature
+- DSL/graphical canvas 을 통한 스트림 파이프라인 생성, 관리, 모니터링
+- 컨텐츠 지원 및 자동 완성 기능이 있는 DSL을 통한 파이프 라인 작성
+- 분산된 배포환경에서 모듈을 시각적으로 보여줌
+- 쉽고 효과적인 파이프라인 구성을 위해 auto-adjustment, grid-layout 기능을 이용
