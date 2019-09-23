@@ -130,7 +130,9 @@ Simple as well as complex, high-volume batch jobs can leverage the framework in 
 - spring mvc와의 선택적 통합
 
 -----------------
-# Spring HATEOAS (https://engkimbs.tistory.com/780)
+# Spring HATEOAS
+
+(https://engkimbs.tistory.com/780)
 HATEOAS는 Hypermedia As The Engine Of Application State의 약자로 하이퍼미디어를 REST API의 상태 정보를 관리하기 위한 매커니즘으로 활용하는 것을 말합니다. REST API에서 클라이언트에 리소스를 넘겨줄 때 특정 부가적인 리소스의 링크 정보를 넘겨주게 되며 이를 통해 REST API의 리소스 상태에 따른 관리를 진행하게 됩니다.
 
 HATEOAS를 쓰는 이유는 다음과 같은 기존 REST API의 단점을 보완하기 위해서입니다.
@@ -144,3 +146,44 @@ HATEOAS를 쓰는 이유는 다음과 같은 기존 REST API의 단점을 보완
 - Model classes for link, resource representation models
 - Link builder API to create links pointing to Spring MVC controller methods
 - Support for hypermedia formats like HAL
+
+------------------------------------------
+
+# Spring Rest Docs
+Restful 서비스들의 문서화를 돕는다.
+
+Ascidoc으로 작성된 수기로 쓴 문서와 Spring MVC Test을 통해 자동 생성된 snippets를 통합한다.
+Swagger를 통해 생성된 문서의 한계로부터 해방할 수 있도록 한다.
+
+정확하고 간결하고 잘 구성된 문서를 만드는 것을 도와준다.
+이 문서는 사용자들이 최소한의 노력으로 정보를 얻을 수 있도록 도와준다.
+
+------------------------------------------------
+
+# Spring AMQP
+(Advanced Message Queuing Protocol - https://ko.wikipedia.org/wiki/AMQP)
+AMQP 기반 메시징 방법들의 개발에 Spring 핵심 개념을 적용한다.
+메시지를 주고 받기 위한 최상위 추상화의 'Templates'를 제공한다.
+또한 'Listner Container'로 메시지 기반 POJO를 지원한다. 이 라이브러리들은 AMQP 자원들을 관리를 쉽게한다. 또한 DI 및 선언적 환경 설정을 촉진한다. Spring Framework에서 지원하느 JMS 와 비슷하다.
+
+
+- Spring amqp(기본 추상화) / Spring Rabbit (RabbitMQ 구현체) 두 가지로 이루어져있다.
+
+### Feature
+- Inbounding Message 비동기 처리를 위한 Listener Container
+- 메시지 전송/수송을 위한 RebbitTemplate
+- Que를 자동으로 선언하고, 교체하고 바인딩을 하기위한 RabbitAdmin
+
+
+------------------------------
+# Spring Mobile
+Spring Web site에 요청한 단말의 종류를 감지하고, 그에 맞는 화면을 제공한다.
+쉽게 확장할 수 있는 장점이 있다.
+
+
+### Feature
+- 모바일/태블릭 Server-side 감지를 위한 Device-Resolver 추상화
+- 사이트 환경 설정 관리에서 사용자가 normal/mobile/tablet 경험을 선호하는지 여부를 표시할 수 있다.
+- 장치 및 선택적으로 표시된 사이트 환경 설정에 따라 사용자를 모바일, 태블릿, 일반 사이트 중 가장 적합한 사이트로 전환할 수 있는 교환기가 있음
+- 특정 장치에 따라 각기 다른 뷰를 구성 관리하기 위한 Device Aware View Management 제공
+
