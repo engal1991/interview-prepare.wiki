@@ -51,7 +51,7 @@ Spring XD 라는 프로젝트에서 발전된 프로젝트로, 데이터파이�
 기본 데이터 저장소의 특수한 특성을 유지하면서 데이터 엑세스를 위한 친숙하고 일관된 Spring 기본 프로그래밍 모델을 제공한다.
 관계형/비관계형 DB, mar-reduce 프레임워크, 클라우드 기반 데이터 서비스들로부터 데이터 접근하는 기술을 쉽게 만들어준다.
 
-### Features
+### Feature
 - 강력한 repository와 사용자 정의 object-mapping 추상화
 - repository 메서드 이름에서 동적 쿼리 유도
 - 기본 속성을 제공하는 기본 도메인 클래스 구현
@@ -142,7 +142,7 @@ HATEOAS를 쓰는 이유는 다음과 같은 기존 REST API의 단점을 보완
 
 위 단점들을 links 요소를 통해 href 값의 형태로 보내주기 때문에 자원 상태에 대한 처리를 링크에 있는 URL을 통해 처리할 수 있게됩니다.
 
-### 특징
+### Feature
 - Model classes for link, resource representation models
 - Link builder API to create links pointing to Spring MVC controller methods
 - Support for hypermedia formats like HAL
@@ -187,3 +187,11 @@ Spring Web site에 요청한 단말의 종류를 감지하고, 그에 맞는 화
 - 장치 및 선택적으로 표시된 사이트 환경 설정에 따라 사용자를 모바일, 태블릿, 일반 사이트 중 가장 적합한 사이트로 전환할 수 있는 교환기가 있음
 - 특정 장치에 따라 각기 다른 뷰를 구성 관리하기 위한 Device Aware View Management 제공
 
+--------------------------------
+# Spring for Android
+안드로이드 앱에서 스프링 컴포넌트를 제공할 수 있도록 구성된 프레임웍이다.
+스프링 프로젝트와같이, 쉽게 확장할 수 있는 점이 강점이다.
+
+### Feature
+- Rest Client for Android
+- 보안 API에 접근하기 위한 인증 지원
