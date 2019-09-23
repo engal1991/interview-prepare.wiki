@@ -177,6 +177,7 @@ AMQP 기반 메시징 방법들의 개발에 Spring 핵심 개념을 적용한�
 
 ------------------------------
 # Spring Mobile
+모바일 웹 어플리케이션 개발을 간략화하기 위해 Spring MVC를 확장했다.
 Spring Web site에 요청한 단말의 종류를 감지하고, 그에 맞는 화면을 제공한다.
 쉽게 확장할 수 있는 장점이 있다.
 
@@ -189,9 +190,56 @@ Spring Web site에 요청한 단말의 종류를 감지하고, 그에 맞는 화
 
 --------------------------------
 # Spring for Android
+안드로이드 어플리케이션 개발을 간략화하기 위해 Spring MVC를 확장했다.
 안드로이드 앱에서 스프링 컴포넌트를 제공할 수 있도록 구성된 프레임웍이다.
 스프링 프로젝트와같이, 쉽게 확장할 수 있는 점이 강점이다.
 
 ### Feature
 - Rest Client for Android
 - 보안 API에 접근하기 위한 인증 지원
+
+-----------------------------------
+# Spring Web Flow
+Spring MVC를 기반으로 웹 어플리케이션의 '흐름'을 구현할 수 있다.
+흐름은 어떤 비즈니스 역할의 실해을 안내하는 단계를 요약한다.
+
+비행기 체크인, 대출 신청, 쇼핑 카트 체크아웃, 또는 form 확인 단계등과 같이 탐색이 제어되는 상태르 가진 웹 어플리케이션이라는것이 장점이다.
+- 명확한 시작/끝 지점
+- 사용자는 특정 순서에 따라 화면을 지나가야한다.
+- 마지막 스텝까지 변경 사항이 완료되지 않는다.
+- 한번 완료되면 우연히 트랜잭션을 재실행할 수 없다.
+
+더 높은 수준의 추상화에서 플로우를 작성하기 위한 플로우 정의 언어를 제공한다.
+이는 많은 어플리케이션(Spring mvc, JSF, portlet 등)을 변경 없이 통합할 수 있게 해준다.
+
+상태 저장 웹 응용 프로그램에서의 일반적인 문제.
+- 플로우를 보여주기 어렵다.
+- HTTP 세션에 접근하는 많은 코드가 있다.
+- 강제로 navigation 제어를 하는것은 중요하지만 가능하지 않다.
+- 브라우저 back 버튼 지원이 불가능해보임.
+- 브라우저와 서버가 back 버튼으로 동기화되지 않는다.
+- 여러개의 브라우저 탭으로 인해 http session data에 동시성 문제가 발생한다.
+
+Spring Web Flow에서 이런 문제의 해결 방법을 제공한다.
+
+--------------------------------
+# Spring LDAP
+(Lightweight Directory Access Protocol)
+
+-------------------------------------
+# Spring Session
+사용자 세션 정보를 관리하기위한 API 와 구현체를 제공한다.
+
+### Feature
+어플리케이션 컨테이너의 특정 방법에 구속되지 않고 클러스터된 세션들을 지원하는 것이 쉽지 않다.
+또한 투명한 통합을 제공한다
+- HttpSession : RestAPI의 header에 있는 session id를 통해 어플리케이션 컨테이너에서 중립적으로 HttpSession으로 대체하는것이 가능하다.
+- WebSocket - WebSocket 메시지 수신시 HttpSession을 유지하는 기능 제공
+- WebSession - 어플리케이션 컨테이너에서 중립적으로 Spring WebFlux의 Websession으로 대체.
+
+### Modules
+- Spring Session core - 기능과 API를 제공
+- Spring Sessino Data Redis - redis로 Session Repository와 ReactiveSessionRepository 구현을 제공한다.
+- Spring Session JDBC - 관계형 DB로 Session Repository 구현을 제공한다.
+- Spring Session Hazelcast - Hazelcast로 Session Repository 구현을 제공한다.
+
