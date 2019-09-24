@@ -6,7 +6,7 @@
 
 ### Feature
 - 독립 실행가능한 스프링 어플리케이션을 생성할 수 있다.
-- Embedded tomcat/jetty/Undertowfmf 를 지원하기 때문에 War 배포가 필요 없다.
+- Embedded tomcat/jetty/Undertow 를 지원하기 때문에 War 배포가 필요 없다.
 - Starter를 통해 build 설정을 단순화할 수 있다.
 - production-ready(metric, heath check, 외부화 설정 )을 지원한다.
 - xml 설정이 필요 없다.
@@ -273,3 +273,39 @@ testual shell, DSL 지원, 워크 플로우 생성 및 검토를 위한graphic c
 - 컨텐츠 지원 및 자동 완성 기능이 있는 DSL을 통한 파이프 라인 작성
 - 분산된 배포환경에서 모듈을 시각적으로 보여줌
 - 쉽고 효과적인 파이프라인 구성을 위해 auto-adjustment, grid-layout 기능을 이용
+
+-------------------------------
+# Spring Kafka
+kafka 기반 메시징 솔루션에 스프링 개념을 도입했다.
+메시지를 전송하기위한 높은 수준의 추상화 개념인 'template'을 제공한다.
+@KafkaListener 어노테이션과 'listener container'으로 메시지 기반 pojo를 지원한다.
+이 라이브러리들은 DI와 명확성을 향상시킨다.
+스프링에서 지원하는 jms와 spring ampq에서 지원하는 spring rabbitmq와 비슷하다.
+
+### Feature
+- KafkaTemplate
+- KafkaMessageListenerContainer
+- @KafkaListener
+- KafkaTransactionManager
+- spring-kafka-test jar with embedded kafka server
+
+---------------------------------------
+# Spring State Machine
+스프링 어플리케이션에서 State Machine 개념을 사용할 수 있도록 지원하는 프레임워크.
+
+### Feature
+- 간단한 사용을 위해 flat 1 단계 state machine을 사용하기 쉽다.
+- 복잡한 state 설정을 위해 계층적 state machne 구조를 지원한다.
+- 보다 복잡한 state 설정을 위해 State machine regions를 지원한다. 
+- Usage of triggers, transitions, guards and actions.
+- Type safe configuration adapter.
+- Spring context 밖에서도 쉽게 초기화할 수 있는 builder pattern 제공
+- 일반적인 사례를 위한 Recipes  제공
+- Zookeeper를 기반으로하는 분산 상태 머신
+- event listener 제공
+- UML Eclipse Papyrus modeling.
+- 영구 저장소에 machine 상태 저장
+- Spring IOC와의 통합
+
+동작이 항상 일정하게 보장되고 디버깅이 쉽기 때문에 강력하다.
+machine이 시작되면 
