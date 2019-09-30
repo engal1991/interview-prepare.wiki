@@ -8,7 +8,7 @@
 3. applyPreHandle()
     - interceptor prehandle 수행
 4. ha.handle()
-    - argumetn resolver / messge converter를 이용하여 파라미터 매핑
+    - argument resolver / messge converter를 이용하여 파라미터 매핑
     - controller 수행
     - messageConverter를 이용하여 response 값 생성
 5. applyDefaultViewName()
