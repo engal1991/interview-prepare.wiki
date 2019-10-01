@@ -24,7 +24,7 @@ URL과 요청 정보를 기준으로 어떤 핸들러 오브젝트, 즉 컨트�
     - SimpleUrlHandlerMapping
     - WebMvcEndpointHandlerMapping
     - ControllerEndPointMapping
-    - RequestMappingHandlerMapping
+    - **RequestMappingHandlerMapping**
     - BeanNameUrlHandlerMapping
     - SimpleUrlHandlerMapping
     - WelcomepageHandlerMapping
@@ -33,6 +33,6 @@ URL과 요청 정보를 기준으로 어떤 핸들러 오브젝트, 즉 컨트�
 HandlerAdapter
 HandlerMapping으로 선택한 컨트롤러/핸들러를 DispatcherServlet이 호출할 때 사용하는 어댑터다. 
 컨트롤러 타입에는 제한이 없으며, 컨트롤러 호출 방법은 타입에 따라 다르기 때문에 컨트롤러를 했다고 해도 호출 방법을 Dispatcher Servlet이 알 길이 없다. 그래서 컨트롤러 타입을 지원하는 HandlerAdapter가 필요하다. 컨트롤러 타입에 적합한 어댑터를 가져다가 이를 통해 컨트롤러를 호출한다.
-    - RequestMappingHandlerAdapter
+    - **RequestMappingHandlerAdapter**
     - HttpRequestHandlerAdapter
     - SimpleControllerHandlerAdapter
