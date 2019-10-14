@@ -30,6 +30,8 @@ tags: Spring, Transactions
 
 </details>
 
+
+
 #### Q2. 다수 Transaction 경쟁 시 발생할 수 있는 문제를 설명해보오.
 
 <details><summary style="font-size:15px">보기</summary>
