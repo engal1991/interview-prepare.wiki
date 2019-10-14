@@ -82,6 +82,9 @@ tags: Spring, Transactions
 
 ###### Q3-2. propagation 
 <details><summary style="font-size:15px">보기</summary>
+
+---
+
 트랜잭션 동작 도중 다른 트랜잭션을 호출(실행)하는 상황이에 선택할 수 있는 옵션이다.
 
 ###### REQUIRED
@@ -101,28 +104,40 @@ tags: Spring, Transactions
 ---
 
 
----
-
-</detals>
+</details>
 
 ###### Q3-3. readOnly 
 
 <details><summary style="font-size:15px">보기</summary>
   
 ---
+
+- 트랜잭션을 읽기 전용으로 설정할 수 있다.
+- 일반적으로 읽기 전용 트랜잭션이 시작된 이후 INSERT, UPDATE, DELETE 같은 쓰기 작업이 진행되면 예외가 발생한다.
+
+
 ---
 
-</detals>
+</details>
 
 
-###### Q3-4. rollbackFor 
+###### Q3-4. rollbackFor, noRollbackFor
 
 <details><summary style="font-size:15px">보기</summary>
   
 ---
+
+###### rollbackFor
+- 정의된 Exception에 대해서는 rollback 수행
+
+###### noRollbackFor
+- 정의된 Exception에 대해서는 rollback 수행하지 않ㅇ므
+
+
+
 ---
 
-</detals>
+</details>
 
 
 ###### Q3-4. timeout
@@ -130,9 +145,12 @@ tags: Spring, Transactions
 <details><summary style="font-size:15px">보기</summary>
   
 ---
+
+지정한 시간 내에 해당 메서드가 완료되지 않은 경우 rollback 수행
+
 ---
 
-</detals>
+</details>
 
 
 
