@@ -153,6 +153,35 @@ public class MvcConfiguration extends WebMvcConfigurerAdapter {
 
 ```
 
+### 5. ResponseStatusException  사용 (spring 5 이상에서 지원)
+```
+@GetMapping(value = "/{id}")
+public Foo findById(@PathVariable("id") Long id, HttpServletResponse response) {
+    try {
+        Foo resourceById = RestPreconditions.checkFound(service.findOne(id));
+ 
+        eventPublisher.publishEvent(new SingleResourceRetrievedEvent(this, response));
+        return resourceById;
+     }
+    catch (MyResourceNotFoundException exc) {
+         throw new ResponseStatusException(
+           HttpStatus.NOT_FOUND, "Foo Not Found", exc);
+    }
+}
+
+```
+장점 : 
+1. 프로토 타입에 좋음 : 빠르게 간단한 방법을 구현할 수 있음
+2. 하나의 타입에서 여러 status 결과를 매핑할 수 있음. @ExceptionHandler와의 커플링을 해결할 수 있다.
+3. 커스텀 Exception을 생성하지 않아도 된다.
+4. 프로그래밍 방식으로 예외를 생성 할 수 있으므로 예외 처리를보다 효과적으로 제어할 수 있다.
+
+단점 : 
+1. 프로그램 전체적인 에러 처리가 힘들다.
+2. 중복코드가 발생한다.
+
+
+
 
 
 
