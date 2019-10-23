@@ -4,6 +4,7 @@ https://www.baeldung.com/exception-handling-for-rest-with-spring
 
 ### 1. @ResponseStatus 사용
 컨트롤러에서 던져질 Exception에 @ResponseStatus 추가
+ResponseStatusExceptionResolver에 등록되어 처리됨
 ```
  @ResponseStatus(value=HttpStatus.NOT_FOUND, reason="No such Order")  // 404
  public class OrderNotFoundException extends RuntimeException {
@@ -23,6 +24,7 @@ https://www.baeldung.com/exception-handling-for-rest-with-spring
 ```
 
 ### 2. @ExceptionHandler 사용
+ExceptionHandlerMethodResolver에 등록되어 처리됨
 
 ##### 1. @ResponseStatus 어노테이션 없이 예외를 처리한다 (보통 당신이 작성하지않은 선정의된 예외들)
 ##### 2. 전용 에러 화면으로 이동
@@ -113,3 +115,44 @@ class GlobalControllerExceptionHandler {
 ```
 
 ### 4. HandlerExceptionResolver
+DispatcherServlet init 시, handlerExceptionResolver들을 등록.
+doDispach() 마지막에 호출하는  processDispatchResult() 메서드에서 에러 처리.
+
+**기본 형태**
+```
+public interface HandlerExceptionResolver {
+    ModelAndView resolveException(HttpServletRequest request, 
+            HttpServletResponse response, Object handler, Exception ex);
+}
+```
+
+**등록 방법**
+```
+@Configuration
+@EnableWebMvc  // Optionally setup Spring MVC defaults (if you aren't using
+               // Spring Boot & haven't specified @EnableWebMvc elsewhere)
+public class MvcConfiguration extends WebMvcConfigurerAdapter {
+  @Bean(name="simpleMappingExceptionResolver")
+  public SimpleMappingExceptionResolver
+                  createSimpleMappingExceptionResolver() {
+    SimpleMappingExceptionResolver r =
+                new SimpleMappingExceptionResolver(); // Spring에서 기본 제공하는 HandlerExceptionResolver  구현체. 필요에 따라 SimpleMappingExceptionResolver를 상속받아 커스텀할 수 있다.
+
+    Properties mappings = new Properties();
+    mappings.setProperty("DatabaseException", "databaseError");
+    mappings.setProperty("InvalidCreditCardException", "creditCardError");
+
+    r.setExceptionMappings(mappings);  // None by default. 에러 별 페이지 설정
+    r.setDefaultErrorView("error");    // No default. 기타 에러 페이지 설정
+    r.setExceptionAttribute("ex");     // Default is "exception". 화면에서 exception 접근할 수 있는 이름
+    r.setWarnLogCategory("example.MvcLogger");     // No default
+    return r;
+  }
+  ...
+}
+
+```
+
+
+
+
