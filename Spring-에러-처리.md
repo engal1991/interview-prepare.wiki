@@ -1,4 +1,6 @@
+참고)
 https://spring.io/blog/2013/11/01/exception-handling-in-spring-mvc
+https://www.baeldung.com/exception-handling-for-rest-with-spring
 
 ### 1. @ResponseStatus 사용
 컨트롤러에서 던져질 Exception에 @ResponseStatus 추가
