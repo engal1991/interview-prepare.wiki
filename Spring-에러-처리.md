@@ -4,6 +4,10 @@ https://www.baeldung.com/exception-handling-for-rest-with-spring
 https://springboot.tistory.com/25
 
 ### 1. @ResponseStatus 사용
+<details><summary style="font-size:15px">보기</summary>
+  
+---
+
 Method나 Exception에 status code, 와 reason을 마킹하여 어떻게 리턴할 지 정의
 
 컨트롤러에서 던져질 Exception에 @ResponseStatus 추가
@@ -25,8 +29,16 @@ ResponseStatusExceptionResolver에 등록되어 처리됨
      return "orderDetail";
  }
 ```
+---
+
+</details>
+
 
 ### 2. @ExceptionHandler 사용
+<details><summary style="font-size:15px">보기</summary>
+  
+---
+
 ExceptionHandlerMethodResolver에 등록되어 처리됨
 
 ##### 1. @ResponseStatus 어노테이션 없이 예외를 처리한다 (보통 당신이 작성하지않은 선정의된 예외들)
@@ -80,8 +92,16 @@ public class ExceptionHandlingController {
 에러 화면에 exception stack trace가 보이지 않도록 하라.
 주석에 추가하면, 사용자에게는 간결한 에러를, 개발자는 주석으로 정확한 에러를 파악할 수 있다.
 단, 보안에 주의할 것!
+---
+
+</details>
+
 
 ### 3. @ControllerAdvice
+<details><summary style="font-size:15px">보기</summary>
+  
+---
+
 컨트롤러별로 에러 핸들링은 불가능하다.
 어노테이션 기반 인터셉터라고 생각할 수 있겠다.
 
@@ -116,8 +136,16 @@ class GlobalControllerExceptionHandler {
 }
 
 ```
+---
+
+</details>
+
 
 ### 4. HandlerExceptionResolver
+<details><summary style="font-size:15px">보기</summary>
+  
+---
+
 DispatcherServlet init 시, handlerExceptionResolver들을 등록.
 doDispach() 마지막에 호출하는  processDispatchResult() 메서드에서 에러 처리.
 
@@ -155,8 +183,16 @@ public class MvcConfiguration extends WebMvcConfigurerAdapter {
 }
 
 ```
+---
+
+</details>
+
 
 ### 5. ResponseStatusException  사용 (spring 5 이상에서 지원)
+<details><summary style="font-size:15px">보기</summary>
+  
+---
+
 ```
 @GetMapping(value = "/{id}")
 public Foo findById(@PathVariable("id") Long id, HttpServletResponse response) {
@@ -182,7 +218,9 @@ public Foo findById(@PathVariable("id") Long id, HttpServletResponse response) {
 단점 : 
 1. 프로그램 전체적인 에러 처리가 힘들다.
 2. 중복코드가 발생한다.
+---
 
+</details>
 
 
 
