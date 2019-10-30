@@ -4,6 +4,8 @@ https://www.baeldung.com/exception-handling-for-rest-with-spring
 https://springboot.tistory.com/25
 
 ### 1. @ResponseStatus 사용
+Method나 Exception에 status code, 와 reason을 마킹하여 어떻게 리턴할 지 정의
+
 컨트롤러에서 던져질 Exception에 @ResponseStatus 추가
 ResponseStatusExceptionResolver에 등록되어 처리됨
 ```
